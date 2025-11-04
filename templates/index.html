@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Scraper - Usage Information Finder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔍 The Jargon Buster 🔍</h1>
+            <p class="subtitle">Find usage information about any technical keyword</p>
+        </header>
+
+        <div class="search-section">
+            <form id="searchForm">
+                <div class="form-group">
+                    <label for="keyword">Enter a technical keyword:</label>
+                    <input 
+                        type="text" 
+                        id="keyword" 
+                        name="keyword" 
+                        placeholder="e.g. Python, requests, BeautifulSoup..."
+                        required
+                        autocomplete="off"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="source">Search source:</label>
+                    <select id="source" name="source">
+                        <option value="wikipedia">Wikipedia</option>
+                        <option value="docs">Documentation Sites</option>
+                    </select>
+                </div>
+
+                <button type="submit" id="searchBtn">
+                    <span id="btnText">Search</span>
+                    <span id="btnLoader" class="loader" style="display: none;"></span>
+                </button>
+            </form>
+            
+            <div class="alternatives-section" style="display: none;">
+                <button type="button" id="alternativesBtn" class="alternatives-btn">
+                    <span id="altBtnText">🔍 Find Alternative Meanings</span>
+                    <span id="altBtnLoader" class="loader" style="display: none;"></span>
+                </button>
+            </div>
+        </div>
+
+        <div id="errorMessage" class="error-message" style="display: none;"></div>
+        
+        <div id="alternativesResults" class="alternatives-results" style="display: none;">
+            <div class="alternatives-header">
+                <h2>Alternative Meanings</h2>
+                <p>Click on any option below to view its details:</p>
+            </div>
+            <div id="alternativesContainer"></div>
+        </div>
+
+        <div id="results" class="results" style="display: none;">
+            <div class="results-header">
+                <h2 id="resultsTitle"></h2>
+                <p id="resultsCount" class="results-count"></p>
+            </div>
+            <div id="paragraphsContainer"></div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+
